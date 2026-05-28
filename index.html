@@ -143,7 +143,25 @@
   }
   .tab-btn .lbl{font-weight:500}
 
-  /* scroll-to-top floating mini (appears) */
+  /* ===== FAB · Cassa comune ===== */
+  .fab{
+    position:fixed;z-index:55;
+    right:16px;bottom:calc(var(--tabbar-h) + var(--safe-b) + 16px);
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--lime);color:#0b0d10;
+    font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:.02em;
+    padding:12px 15px;border-radius:999px;text-decoration:none;white-space:nowrap;
+    box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 0 1px rgba(212,255,63,.45),0 0 26px rgba(212,255,63,.32);
+    animation:fabin .4s cubic-bezier(.2,.8,.3,1) .25s both;
+    transition:transform .15s;
+  }
+  .fab:active{transform:scale(.95)}
+  .fab svg{width:18px;height:18px;stroke:#0b0d10;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  .fab::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;animation:fabpulse 2.6s infinite}
+  @keyframes fabin{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+  @keyframes fabpulse{0%{box-shadow:0 0 0 0 rgba(212,255,63,.45)}70%{box-shadow:0 0 0 12px rgba(212,255,63,0)}100%{box-shadow:0 0 0 0 rgba(212,255,63,0)}}
+  @media(min-width:560px){.fab{right:calc((100vw - 560px)/2 + 16px)}}
+
   a.plain{color:var(--lime);text-decoration:none}
 </style>
 </head>
@@ -407,6 +425,12 @@
 </div>
 
 </div><!-- /wrap -->
+
+<!-- ===== FAB · Cassa comune ===== -->
+<a class="fab" target="_blank" rel="noopener" aria-label="Apri la cassa comune su Spliit" href="https://spliit.app/groups/ilsKfF30XK5yOQR_cwsJZ/expenses">
+  <svg viewBox="0 0 24 24"><path d="M3 7h15a2 2 0 012 2v6a2 2 0 01-2 2H3z"/><path d="M3 7V5.5A1.5 1.5 0 014.5 4H16"/><circle cx="17" cy="12" r="1.1"/></svg>
+  Cassa comune
+</a>
 
 <!-- ===== BOTTOM TAB BAR ===== -->
 <div class="tabbar"><div class="tabbar-inner">
