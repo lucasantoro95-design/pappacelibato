@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>PAPPACELIBATO · Amsterdam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800;12..96,900&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d10;--bg-soft:#11151a;--surface:#151a21;--surface-2:#1b2129;
+    --stroke:#262e38;--stroke-soft:#1e252d;--text:#eef2f6;--text-dim:#8b97a6;--text-faint:#5d6878;
+    --lime:#d4ff3f;--lime-deep:#a8d600;--coral:#ff5d52;--violet:#9d8bff;--cyan:#46e6d0;--amber:#ffb74d;
+    --tabbar-h:64px;
+    --safe-b:env(safe-area-inset-bottom,0px);
+    --safe-t:env(safe-area-inset-top,0px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--text);font-family:'Bricolage Grotesque',sans-serif;line-height:1.45;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    padding-bottom:calc(var(--tabbar-h) + var(--safe-b));
+    overscroll-behavior-y:none;
+  }
+  .glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;z-index:0}
+  .glow.a{width:380px;height:380px;background:#1f3d1a;top:-120px;left:-100px}
+  .glow.b{width:320px;height:320px;background:#2a1530;top:42%;right:-140px;opacity:.4}
+  .glow.c{width:280px;height:280px;background:#10303a;bottom:60px;left:25%;opacity:.32}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px;position:relative;z-index:2}
+
+  /* ===== HERO ===== */
+  header{position:relative;z-index:2;padding:calc(34px + var(--safe-t)) 16px 22px;max-width:560px;margin:0 auto}
+  .top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+  .brand-mini{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--text-faint);text-transform:uppercase}
+  .live-dot{display:inline-flex;align-items:center;gap:7px;font-family:'DM Mono',monospace;font-size:11px;color:var(--lime);letter-spacing:.12em}
+  .live-dot i{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,255,63,.5)}70%{box-shadow:0 0 0 8px rgba(212,255,63,0)}100%{box-shadow:0 0 0 0 rgba(212,255,63,0)}}
+  .hero-title{font-weight:900;font-size:clamp(50px,17vw,84px);line-height:.84;letter-spacing:-.03em;margin-bottom:8px}
+  .hero-title .l1{display:block;color:var(--text)}
+  .hero-title .l2{display:block;color:var(--lime)}
+  .hero-sub{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(19px,5.5vw,26px);color:var(--text-dim);margin:14px 0 4px;font-weight:400}
+  .hero-desc{color:var(--text-dim);font-size:15px;max-width:440px;margin-top:12px}
+  .fact-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
+  .fact{background:var(--surface);border:1px solid var(--stroke);border-radius:16px;padding:13px 15px}
+  .fact .k{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--text-faint);text-transform:uppercase;margin-bottom:5px}
+  .fact .v{font-size:15px;font-weight:800}
+  .fact .v small{color:var(--text-dim);font-weight:400;font-size:12px}
+
+  /* ===== PAGE TITLE STICKY (replaces top nav) ===== */
+  .page-bar{position:sticky;top:0;z-index:25;background:rgba(11,13,16,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--stroke-soft);padding-top:var(--safe-t)}
+  .page-bar-inner{max-width:560px;margin:0 auto;padding:13px 16px;display:flex;align-items:center;gap:10px}
+  .page-bar .pg-emoji{font-size:18px}
+  .page-bar .pg-name{font-weight:900;font-size:18px;letter-spacing:-.01em}
+  .page-bar .pg-sub{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-faint);margin-left:auto;letter-spacing:.04em}
+
+  /* ===== VIEWS ===== */
+  .view{display:none}
+  .view.active{display:block;animation:slidein .32s cubic-bezier(.22,.7,.27,1)}
+  @keyframes slidein{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
+  section{padding:24px 0 12px}
+  .day-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+  .day-num{font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;color:var(--lime)}
+  .day-title{font-weight:900;font-size:clamp(28px,9vw,42px);letter-spacing:-.02em;line-height:1}
+  .day-meta{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-faint);margin-bottom:8px;letter-spacing:.03em}
+  .day-desc{color:var(--text-dim);font-size:14px;max-width:520px;margin-bottom:22px}
+
+  /* ===== STOP CARD ===== */
+  .stop{display:grid;grid-template-columns:54px 1fr;gap:12px;margin-bottom:13px}
+  .stop-time{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--text-dim);padding-top:18px;text-align:right;line-height:1.3}
+  .stop-time b{display:block;color:var(--text);font-size:14px}
+  .stop-card{background:var(--surface);border:1px solid var(--stroke);border-radius:18px;padding:15px 16px;position:relative;transition:transform .15s}
+  .stop-card:active{transform:scale(.985)}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;padding:4px 9px;border-radius:20px;margin-bottom:10px}
+  .chip.cult{background:rgba(157,139,255,.14);color:var(--violet)}
+  .chip.fun{background:rgba(255,93,82,.14);color:var(--coral)}
+  .chip.eat{background:rgba(70,230,208,.14);color:var(--cyan)}
+  .chip.move{background:rgba(139,151,166,.12);color:var(--text-dim)}
+  .chip.night{background:rgba(255,183,77,.16);color:var(--amber)}
+  .stop-card h3{font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+  .stop-card p{color:var(--text-dim);font-size:14px}
+  .tipline{font-size:13px;color:var(--text);margin-top:11px;padding:10px 12px;background:var(--surface-2);border-radius:11px;border:1px solid var(--stroke-soft)}
+  .tipline b{color:var(--lime)}
+  .cta{display:inline-flex;align-items:center;gap:8px;margin-top:13px;background:var(--lime);color:#0b0d10;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.02em;padding:10px 15px;border-radius:11px;text-decoration:none;transition:.15s;border:1px solid var(--lime)}
+  .cta:active{transform:scale(.96)}
+  .cta svg{width:14px;height:14px}
+  .cta.ghost{background:transparent;color:var(--text);border-color:var(--stroke);margin-left:8px}
+  .cta-row{display:flex;flex-wrap:wrap;align-items:center}
+
+  /* ===== TICKETS ===== */
+  .tk{background:var(--surface);border:1px solid var(--stroke);border-radius:18px;padding:17px;margin-bottom:12px;position:relative;overflow:hidden}
+  .tk-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .tk h3{font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .pri{font-family:'DM Mono',monospace;font-size:13px;color:var(--lime);font-weight:500;white-space:nowrap}
+  .tk p{color:var(--text-dim);font-size:14px;margin-top:8px}
+  .stat{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;padding:4px 9px;border-radius:20px;flex-shrink:0}
+  .stat.now{background:var(--coral);color:#fff}
+  .stat.soon{background:var(--lime);color:#0b0d10}
+  .stat.chill{background:var(--surface-2);color:var(--text-dim);border:1px solid var(--stroke)}
+
+  /* ===== INFO ===== */
+  .info-grid{display:grid;gap:12px}
+  .info{background:var(--surface);border:1px solid var(--stroke);border-radius:18px;padding:16px 17px}
+  .info h3{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:var(--lime);letter-spacing:.04em;margin-bottom:11px;display:flex;align-items:center;gap:8px}
+  .info ul{list-style:none}
+  .info li{font-size:14px;color:var(--text);padding:7px 0;border-bottom:1px solid var(--stroke-soft);display:flex;gap:9px;align-items:flex-start}
+  .info li:last-child{border:none;padding-bottom:0}
+  .info li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);margin-top:7px;flex-shrink:0}
+  .info li b{color:var(--lime)}
+
+  .endcap{text-align:center;padding:34px 16px 18px;color:var(--text-faint);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.04em}
+  .endcap .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:900;font-size:24px;color:var(--text);letter-spacing:-.02em;margin-bottom:6px}
+  .endcap .big span{color:var(--lime)}
+
+  /* ===== BOTTOM TAB BAR (app-style) ===== */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    height:calc(var(--tabbar-h) + var(--safe-b));
+    padding-bottom:var(--safe-b);
+    background:rgba(15,18,23,.86);
+    backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);
+    border-top:1px solid var(--stroke);
+    display:flex;align-items:stretch;
+  }
+  .tabbar-inner{max-width:560px;margin:0 auto;width:100%;display:flex}
+  .tab-btn{
+    flex:1;background:none;border:none;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    color:var(--text-faint);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.02em;
+    padding:8px 2px 6px;transition:color .18s;position:relative;
+  }
+  .tab-btn .ic{width:23px;height:23px;display:flex;align-items:center;justify-content:center;transition:transform .22s cubic-bezier(.3,1.5,.5,1)}
+  .tab-btn svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .tab-btn.active{color:var(--lime)}
+  .tab-btn.active .ic{transform:translateY(-2px)}
+  .tab-btn.active::before{
+    content:"";position:absolute;top:6px;width:36px;height:30px;border-radius:12px;
+    background:radial-gradient(ellipse at center,rgba(212,255,63,.16),transparent 70%);
+  }
+  .tab-btn .lbl{font-weight:500}
+
+  /* scroll-to-top floating mini (appears) */
+  a.plain{color:var(--lime);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+
+<!-- HOME / HERO lives inside the "Sabato" view top, but page bar shows context -->
+<div class="page-bar" id="pageBar">
+  <span class="pg-emoji" id="pgEmoji">🛬</span>
+  <span class="pg-name" id="pgName">Sabato</span>
+  <span class="pg-sub" id="pgSub">Giorno 1 · Arrivo</span>
+</div>
+
+<div class="wrap">
+
+<!-- ============ SABATO ============ -->
+<div class="view active" id="sab"><section>
+  <div class="day-head"><span class="day-num">01</span><span class="day-title">Sabato</span></div>
+  <div class="day-meta">ARRIVO · ORIENTAMENTO · PRIMA NOTTE GROSSA</div>
+  <p class="day-desc">Si atterra, si molla tutto in hotel e si parte morbidi. Una passeggiata per prendere le misure, prima birra, cena di branco e poi la serata clou che chiude all'1 in discoteca.</p>
+
+  <div class="stop"><div class="stop-time"><b>11:00</b>→12:00</div><div class="stop-card">
+    <span class="chip move">Spostamento</span><h3>Schiphol → Centraal</h3>
+    <p>Treno diretto dall'aeroporto, 15–20 min, ~€5,50. Si paga con carta contactless al tornello, passa ogni pochi minuti. Da Centraal l'hotel è a 5 min a piedi.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/dir/Schiphol+Airport/Amsterdam+Centraal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.5 2 0-16 5.5-2 6 2 5.5-2 0 16-5.5 2-6-2z"/><path d="M9 4v16M15 6v16"/></svg>Percorso treno</a></div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>12:00</b></div><div class="stop-card">
+    <span class="chip move">Base</span><h3>Avenue Hotel · drop bagagli</h3>
+    <p>Check-in di solito dalle 14–15, ma il deposito bagagli è gratis. Mollate le valigie e via leggeri. Nieuwezijds Voorburgwal 33.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Avenue+Hotel+Nieuwezijds+Voorburgwal+33+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Apri in mappa</a></div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>12:30</b></div><div class="stop-card">
+    <span class="chip eat">Pranzo</span><h3>Foodhallen · street food</h3>
+    <p>Mercato coperto di street food, perfetto per 12 persone senza prenotare: ognuno prende quello che vuole. Leggero, la giornata è lunga.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Foodhallen+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Apri in mappa</a></div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>14:00</b>→16:00</div><div class="stop-card">
+    <span class="chip cult">Cultura soft</span><h3>Dam Square + canali a piedi</h3>
+    <p>Piazza principale a 5 min dall'hotel: Palazzo Reale e Nieuwe Kerk. Da lì giro tra i canali del Jordaan e le 9 Straatjes per prendere le misure alla città senza fretta.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Dam+Square+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Apri in mappa</a></div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>16:30</b>→18:00</div><div class="stop-card">
+    <span class="chip fun">Prima birra</span><h3>Brown café sui canali</h3>
+    <p>I "bruin café" sono i pub storici olandesi: legno, birra, atmosfera. Perfetti per il primo brindisi ufficiale del branco.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=brown+cafe+Jordaan+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Trova un pub</a></div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>19:30</b></div><div class="stop-card">
+    <span class="chip eat">Cena</span><h3>Grillhouse Náder · steakhouse</h3>
+    <p>Carne alla griglia, prezzi onesti, 4.7 stelle e abituati ai gruppi rumorosi. Vicinissimo a Leidseplein, comodo per la serata. <b>Tavolo da 12 = prenotare.</b></p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Grillhouse+Nader+Kerkstraat+66+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Apri in mappa</a><a class="cta ghost" target="_blank" href="tel:+31203206684">📞 Prenota</a></div>
+    <div class="tipline"><b>Alt:</b> Piet de Leeuw per l'esperienza Dutch (bistecca di cavallo, sì davvero) o Vegas Steakhouse vicino all'hotel.</div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>22:00</b></div><div class="stop-card">
+    <span class="chip fun">Notte</span><h3>Red Light District · De Wallen</h3>
+    <p>Giro nella zona più famosa di Amsterdam. Bello da vedere, ma <b>vietatissimo fotografare</b> le vetrine. Coffeeshop se ne avete voglia, poi si scalda verso il club.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Red+Light+District+De+Wallen+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Apri in mappa</a></div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>01:00</b>→tardi</div><div class="stop-card">
+    <span class="chip night">🌙 Discoteca</span><h3>Escape · Rembrandtplein</h3>
+    <p>Il club più iconico di Amsterdam, 4.6 stelle, aperto fino alle 5 nel weekend. Grande, energia alta, musica top. La chiusura perfetta per la prima notte del Pappacelibato.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Escape+Rembrandtplein+11+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Apri in mappa</a></div>
+    <div class="tipline"><b>Branco da 12:</b> entrate scaglionati in 2-3 gruppetti, i buttafuori fanno storie coi gruppi grandi di soli uomini.</div>
+  </div></div>
+</section>
+  <div class="endcap"><div class="big">PAPPA<span>CELIBATO</span></div>Amsterdam · 12 riders · 2 notti</div>
+</div>
+
+<!-- ============ DOMENICA ============ -->
+<div class="view" id="dom"><section>
+  <div class="day-head"><span class="day-num">02</span><span class="day-title">Domenica</span></div>
+  <div class="day-meta">CULTURA · HEINEKEN · CANALI · SECONDA NOTTE</div>
+  <p class="day-desc">Giornata intera. Una dose seria di cultura la mattina, poi la combo divertimento del viaggio (Heineken + crociera), e seconda notte che chiude di nuovo in pista all'1.</p>
+
+  <div class="stop"><div class="stop-time"><b>10:30</b></div><div class="stop-card">
+    <span class="chip eat">Brunch</span><h3>Colazione lenta</h3>
+    <p>Avrete dormito poco. Partenza umana, brunch in zona, caffè doppio. Nessuno corre.</p>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>11:30</b>→13:00</div><div class="stop-card">
+    <span class="chip cult">Cultura · top pick</span><h3>Anne Frank House</h3>
+    <p>La visita più intensa e significativa di Amsterdam: la casa-rifugio raccontata con audioguida. Esperienza che resta. <b>Biglietti solo online e vanno via settimane prima</b>, è la prima cosa da bloccare.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Anne+Frank+House+Westermarkt+20+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Apri in mappa</a></div>
+    <div class="tipline"><b>Alternative a Museumplein:</b> Van Gogh Museum (i capolavori dal vivo, 4.6★ — prenotare assolutamente), Rijksmuseum (Rembrandt, il museo dei musei) o Moco Museum (Banksy, street art, instagrammabile).</div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>alt.</b></div><div class="stop-card">
+    <span class="chip cult">Cultura · alternativa</span><h3>Van Gogh Museum 🎨</h3>
+    <p>I capolavori di Van Gogh dal vivo: percorso cronologico sulla sua vita, audioguida ottima (~€4, vale ogni centesimo). 4.6 stelle. Se la cultura del gruppo pende più sull'arte che sulla storia, scegliete questo al posto dell'Anne Frank. È a Museumplein, accanto a Rijksmuseum e Moco.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Van+Gogh+Museum+Museumplein+6+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Apri in mappa</a></div>
+    <div class="tipline"><b>Sempre molto affollato:</b> biglietto a fascia oraria, da prenotare online in anticipo. Nota: "Notte stellata" NON è qui (è a New York).</div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>13:30</b></div><div class="stop-card">
+    <span class="chip eat">Pranzo</span><h3>Pausa veloce verso De Pijp</h3>
+    <p>Mangiata leggera mentre vi spostate verso l'Heineken, che è nel quartiere De Pijp.</p>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>15:00</b>→17:00</div><div class="stop-card">
+    <span class="chip fun">L'esperienza</span><h3>Heineken Experience 🍺</h3>
+    <p>Ex birrificio trasformato in tour interattivo: storia, ride "Brew U", birre incluse e rooftop finale con vista. Una garanzia per un addio al celibato. Min 18 anni, portate un documento.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Heineken+Experience+Stadhouderskade+78+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Apri in mappa</a></div>
+    <div class="tipline"><b>Spesso sold out:</b> biglietto a fascia oraria, da prenotare per i 12 (vedi sez. Biglietti).</div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>17:15</b>→18:30</div><div class="stop-card">
+    <span class="chip fun">Sul canale</span><h3>Crociera sui canali al tramonto</h3>
+    <p>La combo classica: ~1h sui canali UNESCO, birra in mano, città dall'acqua. Il dock è proprio davanti all'Heineken. Rilassante dopo il tour.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=canal+cruise+dock+Stadhouderskade+550+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Dock crociera</a></div>
+    <div class="tipline"><b>Risparmio:</b> esiste il biglietto combo Heineken + crociera, conviene prenderlo insieme.</div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>20:00</b></div><div class="stop-card">
+    <span class="chip eat">Cena</span><h3>Cena nel De Pijp</h3>
+    <p>Quartiere giovane e pieno di ristoranti vivaci, a due passi dall'Heineken. Anche qui tavolo da 12 = prenotare.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=restaurants+De+Pijp+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Esplora ristoranti</a></div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>22:30</b></div><div class="stop-card">
+    <span class="chip fun">Riscaldamento</span><h3>Pub crawl · Leidseplein</h3>
+    <p>La piazza più "festa" di Amsterdam, tutto concentrato e a piedi. Giro di bar prima di buttarsi in pista.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Leidseplein+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Apri in mappa</a></div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>01:00</b>→tardi</div><div class="stop-card">
+    <span class="chip night">🌙 Discoteca</span><h3>Club Prime · Rembrandtplein</h3>
+    <p>4.6 stelle, mix di house, reggaeton e pop, crowd amichevole. Aperto fino alle 5 nel weekend. Seconda notte del Pappacelibato, secondo club diverso dal primo.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Club+Prime+Rembrandtplein+22+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Apri in mappa</a></div>
+    <div class="tipline"><b>Alt:</b> Club Up (Leidseplein, più piccolo e underground) se volete cambiare zona.</div>
+  </div></div>
+</section>
+  <div class="endcap"><div class="big">PAPPA<span>CELIBATO</span></div>Amsterdam · 12 riders · 2 notti</div>
+</div>
+
+<!-- ============ LUNEDÌ ============ -->
+<div class="view" id="lun"><section>
+  <div class="day-head"><span class="day-num">03</span><span class="day-title">Lunedì</span></div>
+  <div class="day-meta">ULTIMO GIRO · PARTENZA</div>
+  <p class="day-desc">Volo alle 19:00, quindi mezza giornata buona. Una cosa carina senza stress, ultimo pranzo insieme, e rientro a Schiphol con largo margine.</p>
+
+  <div class="stop"><div class="stop-time"><b>11:00</b></div><div class="stop-card">
+    <span class="chip move">Base</span><h3>Check-out + bagagli in deposito</h3>
+    <p>Lasciate le valigie all'hotel così girate leggeri fino al pomeriggio.</p>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>11:30</b>→13:30</div><div class="stop-card">
+    <span class="chip cult">Ultima cultura</span><h3>Jordaan + mercatini</h3>
+    <p>Il quartiere più bello per la passeggiata finale tra canali e casette storte. Se beccate un mercatino, ancora meglio. Souvenir, ultime foto, ritmo zero.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jordaan+Amsterdam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Apri in mappa</a></div>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>13:30</b></div><div class="stop-card">
+    <span class="chip eat">Pranzo finale</span><h3>Ultima mangiata insieme</h3>
+    <p>Pranzo tranquillo. Coraggiosi: aringa olandese (haring) da un chiosco. Tutti gli altri: un classico broodje.</p>
+  </div></div>
+
+  <div class="stop"><div class="stop-time"><b>16:00</b></div><div class="stop-card">
+    <span class="chip move">Spostamento</span><h3>Hotel → Schiphol</h3>
+    <p>Recuperate i bagagli e treno da Centraal a Schiphol (15–20 min). In aeroporto con largo anticipo: i controlli per 12 persone richiedono tempo.</p>
+    <div class="cta-row"><a class="cta" target="_blank" href="https://www.google.com/maps/dir/Amsterdam+Centraal/Schiphol+Airport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.5 2 0-16 5.5-2 6 2 5.5-2 0 16-5.5 2-6-2z"/><path d="M9 4v16M15 6v16"/></svg>Percorso treno</a></div>
+    <div class="tipline"><b>Volo 19:00</b> · arrivo previsto <b>21:50</b>. Arrivate a Schiphol per le 16:30.</div>
+  </div></div>
+</section>
+  <div class="endcap"><div class="big">PAPPA<span>CELIBATO</span></div>Amsterdam · 12 riders · 2 notti</div>
+</div>
+
+<!-- ============ BIGLIETTI ============ -->
+<div class="view" id="tick"><section>
+  <div class="day-head"><span class="day-num">$</span><span class="day-title">Biglietti</span></div>
+  <div class="day-meta">COSA PRENOTARE PRIMA DI PARTIRE</div>
+  <p class="day-desc">Regola d'oro: i biglietti a fascia oraria si esauriscono, soprattutto nel weekend. Per 12 persone insieme, prenotare in anticipo è quasi obbligatorio. In ordine di urgenza.</p>
+
+  <div class="tk"><div class="tk-top"><h3>Anne Frank House</h3><span class="stat now">Prenota ORA</span></div>
+    <p>Va via con settimane di anticipo, solo online, fascia oraria. È la cosa più difficile da bloccare per 12 persone: fatelo per primo.</p>
+    <div class="tk-top" style="margin-top:10px"><span class="pri">~€16 a testa</span><a class="cta" target="_blank" href="https://www.annefrank.org/en/museum/tickets/">Sito ufficiale ↗</a></div></div>
+
+  <div class="tk"><div class="tk-top"><h3>Heineken Experience</h3><span class="stat now">Prenota ORA</span></div>
+    <p>Spesso sold out, fascia oraria. Slot per 12 insieme last-minute = quasi impossibile. C'è il combo con la crociera, conviene.</p>
+    <div class="tk-top" style="margin-top:10px"><span class="pri">~€23–25 · combo ~€30</span><a class="cta" target="_blank" href="https://www.heineken.com/nl/en/heineken-experience">Sito ufficiale ↗</a></div></div>
+
+  <div class="tk"><div class="tk-top"><h3>Museo · Van Gogh / Rijks / Moco</h3><span class="stat now">Prenota ORA</span></div>
+    <p>Il Van Gogh Museum è quasi sempre affollato e va via in anticipo: fascia oraria, solo online. Rijks e Moco stesso discorso. Scegliete UN museo solo per non correre, e prenotate per i 12.</p>
+    <div class="tk-top" style="margin-top:10px"><span class="pri">~€20–25 a testa</span><a class="cta" target="_blank" href="https://www.vangoghmuseum.nl/en/tickets">Van Gogh ↗</a><a class="cta ghost" target="_blank" href="https://www.rijksmuseum.nl/en/tickets">Rijksmuseum ↗</a></div></div>
+
+  <div class="tk"><div class="tk-top"><h3>Crociera sui canali</h3><span class="stat soon">Consigliato</span></div>
+    <p>Se non in combo con Heineken, prenotatela a parte. Spesso "open" senza orario, ma nel weekend i posti si riempiono.</p>
+    <div class="tk-top" style="margin-top:10px"><span class="pri">~€18–22 a testa</span></div></div>
+
+  <div class="tk"><div class="tk-top"><h3>Ristoranti per 12 (sab + dom)</h3><span class="stat soon">Prenota</span></div>
+    <p>Tavolo da 12 sabato e domenica sera NON si trova all'arrivo. Prenotate entrambe le cene. Dite che è un addio al celibato: alcuni posti hanno menu di gruppo.</p>
+    <div class="tk-top" style="margin-top:10px"><span class="pri">varia</span><a class="cta" target="_blank" href="tel:+31203206684">📞 Grillhouse Náder</a></div></div>
+
+  <div class="tk"><div class="tk-top"><h3>Treno + Discoteche</h3><span class="stat chill">Niente da fare</span></div>
+    <p>Treno: si paga al tornello con carta. Club: ingresso alla porta (~€10–20). Niente da prenotare, solo entrare scaglionati.</p></div>
+
+  <div class="info" style="margin-top:16px"><h3>⚠️ Da ricordare</h3><ul>
+    <li>I biglietti a <b>fascia oraria</b> non perdonano i ritardi: niente entrata, niente rimborso.</li>
+    <li>Tutto è <b>mobile</b>: basta il QR sul telefono, non serve stampare.</li>
+    <li>Comprate da <b>siti ufficiali</b> per evitare commissioni dei rivenditori.</li>
+  </ul></div>
+</section>
+  <div class="endcap"><div class="big">PAPPA<span>CELIBATO</span></div>Amsterdam · 12 riders · 2 notti</div>
+</div>
+
+<!-- ============ INFO ============ -->
+<div class="view" id="info"><section>
+  <div class="day-head"><span class="day-num">!</span><span class="day-title">Survival</span></div>
+  <div class="day-meta">TUTTO QUELLO CHE SERVE AL BRANCO</div>
+  <p class="day-desc">Le regole non scritte di Amsterdam, così nessuno si caccia nei guai.</p>
+  <div class="info-grid">
+    <div class="info"><h3>🚇 Muoversi</h3><ul>
+      <li>Il centro è <b>tutto a piedi</b>: l'hotel è in mezzo a tutto.</li>
+      <li>Per le distanze: tram + metro, carta contactless.</li>
+      <li>Attenti alle <b>piste ciclabili</b>: le bici hanno la precedenza, non camminateci.</li>
+      <li>Niente auto: parcheggio inutile e carissimo (~€44/giorno).</li>
+    </ul></div>
+    <div class="info"><h3>👥 Branco da 12</h3><ul>
+      <li>Ai club, <b>entrate in 2-3 gruppetti</b>: i buttafuori sono diffidenti coi gruppi grandi di soli uomini.</li>
+      <li>Prenotate sempre i tavoli, mai presentarsi in 12 a sorpresa.</li>
+      <li><b>Cassa comune</b> per birre e ingressi, semplifica tutto.</li>
+      <li>Punto di ritrovo fisso (l'hotel) se qualcuno si perde di notte.</li>
+    </ul></div>
+    <div class="info"><h3>🌿 Coffeeshop</h3><ul>
+      <li>Legali, ma <b>vietato fumare per strada</b> in molte zone del centro.</li>
+      <li>Si consuma dentro (verificate le regole dell'hotel).</li>
+      <li>Niente alcol nei coffeeshop, niente erba nei bar: mondi separati.</li>
+      <li>Portate sempre un documento, controllano l'età.</li>
+    </ul></div>
+    <div class="info"><h3>🔴 Red Light District</h3><ul>
+      <li><b>Vietatissimo fotografare</b> le vetrine: multe e guai seri.</li>
+      <li>Zona turistica ma sorvegliata, rispettate le regole.</li>
+      <li>Occhio ai borseggiatori nella calca.</li>
+    </ul></div>
+    <div class="info"><h3>💶 Soldi & varie</h3><ul>
+      <li>Quasi tutto con <b>carta contactless</b>, alcuni posti non prendono contanti.</li>
+      <li>Mancia non obbligatoria, 5–10% se vi trovate bene.</li>
+      <li>Acqua del rubinetto ottima e gratis.</li>
+      <li>Meteo variabile: giacca anche d'estate, piove spesso.</li>
+    </ul></div>
+    <div class="info"><h3>📞 Numeri utili</h3><ul>
+      <li>Emergenze (polizia/ambulanza): <b>112</b></li>
+      <li>Avenue Hotel: <b>+31 20 530 9530</b></li>
+      <li>Indirizzo base: Nieuwezijds Voorburgwal 33</li>
+    </ul></div>
+  </div>
+</section>
+  <div class="endcap"><div class="big">PAPPA<span>CELIBATO</span></div>Amsterdam · 12 riders · 2 notti</div>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- ===== BOTTOM TAB BAR ===== -->
+<div class="tabbar"><div class="tabbar-inner">
+  <button class="tab-btn active" data-view="sab" data-emoji="🛬" data-name="Sabato" data-sub="Giorno 1 · Arrivo">
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 8l4 2 5-5 2 1-3 5 4 2 2-2 1 1-3 4-13-4z"/><path d="M3 19h18"/></svg></span>
+    <span class="lbl">Sabato</span>
+  </button>
+  <button class="tab-btn" data-view="dom" data-emoji="🎨" data-name="Domenica" data-sub="Giorno 2 · Pieno">
+    <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="9.5" r="1"/><circle cx="15.5" cy="9.5" r="1"/><path d="M9 15c1 1 5 1 6 0"/></svg></span>
+    <span class="lbl">Domenica</span>
+  </button>
+  <button class="tab-btn" data-view="lun" data-emoji="🛫" data-name="Lunedì" data-sub="Giorno 3 · Saluti">
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 8l-4 2-5-5-2 1 3 5-4 2-2-2-1 1 3 4 13-4z"/><path d="M3 19h18"/></svg></span>
+    <span class="lbl">Lunedì</span>
+  </button>
+  <button class="tab-btn" data-view="tick" data-emoji="🎟️" data-name="Biglietti" data-sub="Cosa prenotare">
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2 2 2 0 000 4 2 2 0 010 4 2 2 0 01-2 2H6a2 2 0 01-2-2 2 2 0 000-4 2 2 0 010-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></span>
+    <span class="lbl">Biglietti</span>
+  </button>
+  <button class="tab-btn" data-view="info" data-emoji="🧭" data-name="Survival" data-sub="Tips & regole">
+    <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-4 1 2-5z"/></svg></span>
+    <span class="lbl">Survival</span>
+  </button>
+</div></div>
+
+<script>
+  const btns=document.querySelectorAll('.tab-btn');
+  const views=document.querySelectorAll('.view');
+  const pgEmoji=document.getElementById('pgEmoji');
+  const pgName=document.getElementById('pgName');
+  const pgSub=document.getElementById('pgSub');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.classList.remove('active'));
+    views.forEach(v=>v.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.view).classList.add('active');
+    pgEmoji.textContent=b.dataset.emoji;
+    pgName.textContent=b.dataset.name;
+    pgSub.textContent=b.dataset.sub;
+    if('vibrate' in navigator){try{navigator.vibrate(8)}catch(e){}}
+    window.scrollTo({top:0,behavior:'instant'});
+  }));
+</script>
+</body>
+</html>
